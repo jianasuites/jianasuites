@@ -28,11 +28,11 @@ const unavailable = () => fail(503, "We could not send your request just now.");
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
-/** "" when nothing was sent, or null when the value is not a whole number in range. */
-function guestCount(value: unknown, min: number, max: number): number | "" | null {
-  if (value === undefined || value === "") return "";
-  const count = Number(value);
-  return Number.isInteger(count) && count >= min && count <= max ? count : null;
+/** Text such as "2", "" when nothing was sent, or null when it is not a whole number in range. */
+function guestCount(value: unknown, min: number, max: number): string | null {
+  const count = text(value);
+  if (!count) return "";
+  return /^\d{1,2}$/.test(count) && Number(count) >= min && Number(count) <= max ? count : null;
 }
 
 /** Both dates or neither, in order, and within the next year. One spare day covers other time zones. */
@@ -85,6 +85,7 @@ export async function POST(request: Request) {
     const response = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      // The hotel's Google Sheet reads exactly these seven fields, all as text. Do not add, rename or reorder them.
       body: JSON.stringify({
         // A leading = + - or @ would run as a formula in Google Sheets.
         guestName: guestName.replace(/^[=+\-@]+/, ""),
