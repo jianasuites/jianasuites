@@ -1,22 +1,23 @@
 import Link from "next/link";
-import { landingLinks } from "@/lib/landing-links";
-import { whatsappHref } from "@/lib/whatsapp";
+import { WhatsAppLink } from "@/components/ui/ActionLinks";
+import { aDrive } from "@/lib/hotel";
+import { pages } from "@/lib/pages";
 
 const tiers = [
   {
     title: "Corporate Stays",
-    link: landingLinks.corporate.href,
-    copy: "For business travelers and company guests: quiet rooms, ergonomic work desks, high-speed Wi-Fi, ample parking, and rapid access to Accenture, WeWork JP Nagar, Brigade Millennium, and Bannerghatta Road.",
+    link: pages.corporate.href,
+    copy: `Parking and power backup, and rooms with a work desk and free high-speed Wi-Fi. Brigade Millennium is about ${aDrive("brigadeMillennium")}, and Accenture and WeWork JP Nagar are close too.`,
   },
   {
     title: "Medical Visits",
-    link: landingLinks.hospitals.href,
-    copy: "Comfortable medical visitor accommodation just an 8-minute drive from Apollo Hospital and Fortis Hospital. A tranquil lakefront retreat with lift access, power backup, and caring 24-hour support.",
+    link: pages.hospitals.href,
+    copy: `Apollo and Fortis hospitals on Bannerghatta Road are each about ${aDrive("apollo")}. There are twin rooms for attendants, a lift, power backup and a front desk open 24 hours.`,
   },
   {
     title: "Extended Stays",
-    link: landingLinks.monthly.href,
-    copy: "Tailored long-stay and monthly rental hotel rates in JP Nagar 7th Phase for guests on extended assignments or personal visits, complete with daily housekeeping and dedicated assistance.",
+    link: pages.monthly.href,
+    copy: "Weekly and monthly rates on request, with daily housekeeping, for work postings, relocation and long courses of treatment.",
   },
 ];
 
@@ -54,12 +55,12 @@ export function RateInfo() {
                 </Link>
               </div>
               <div className="mt-8 pt-6 border-t border-charcoal/10">
-                <a
-                  href={whatsappHref(`Hi, I'd like to ask about ${tier.title.toLowerCase()} at Jiana Suites.`)}
+                <WhatsAppLink
+                  message={`Hi, I'd like to ask about ${tier.title.toLowerCase()} at Jiana Suites.`}
                   className="btn-lakeside min-h-[44px] w-full text-[0.75rem] font-bold tracking-[0.14em] uppercase inline-flex items-center justify-center"
                 >
                   Ask About This Stay
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
           ))}

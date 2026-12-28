@@ -1,123 +1,72 @@
-import type { LandingPageContent } from "./types";
+import { hotel } from "@/lib/hotel";
+import type { LandingContent } from "./types";
 
-// TODO(owner): add monthly rates and long-stay terms (minimum stay, deposit, what the monthly
-// rate covers) once confirmed. Nothing about terms is stated on this page until then.
-export const monthlyPage: LandingPageContent = {
+export const monthlyPage: LandingContent = {
   key: "monthly",
-  title: "Monthly Stay & Long-Stay Rooms in JP Nagar",
+  title: "Monthly & Long Stay Hotel in JP Nagar, Bangalore",
   description:
-    "Monthly and long stays at Jiana Suites, JP Nagar 7th Phase: monthly rates, daily housekeeping and laundry help for work assignments, relocation and medical treatment.",
-  ogTitle: "Monthly and Long Stays in JP Nagar 7th Phase | Jiana Suites",
-  ogDescription:
-    "Monthly rates with daily housekeeping and laundry help, opposite Arekere Lake. An alternative to renting a flat during a project, a move or a course of treatment.",
-  h1: "Monthly and Long Stays in JP Nagar 7th Phase",
-  eyebrow: "Long stays",
-  heroImage: {
-    src: "/images/coffee-lake-view-window-jiana-suites.webp",
-    width: 1280,
-    height: 720,
-    alt: "Coffee set by a window looking towards Arekere Lake at Jiana Suites",
-  },
-  lead: "Some stays are measured in weeks, not nights: a project assignment, a move to Bangalore while you look for a home, or a long course of treatment for someone in the family. Jiana Suites offers monthly rates for situations like these.",
-  intro: {
-    heading: "When a long stay makes sense",
-    paragraphs: [
-      "Long assignments. Consultants, auditors, trainers and engineers often spend weeks or months at a client site. A hotel room with daily housekeeping lets them concentrate on the work instead of running a temporary home on the side.",
-      "Relocation. If you have just moved to Bangalore, a monthly stay gives you a settled address while you visit neighbourhoods, look at flats and wait for your household goods to arrive.",
-      "Medical treatment. Families supporting a patient through weeks of treatment on Bannerghatta Road need somewhere stable to return to each evening, with twin rooms for two attendants and a front desk that is open around the clock.",
-    ],
-  },
-  why: {
-    heading: "What you get on a long stay",
-    points: [
-      {
-        title: "Monthly rates",
-        text: "Instead of paying night by night, ask for a monthly rate based on your dates and the room type you prefer.",
-      },
-      {
-        title: "Daily housekeeping",
-        text: "Your room is cleaned every day, so you are not spending weekends scrubbing a rented flat.",
-      },
-      {
-        title: "Laundry help",
-        text: "Ask the front desk for help with laundry rather than hunting for a washing machine in a new city.",
-      },
-      {
-        title: "Nothing to set up",
-        text: "Free Wi-Fi, 24-hour hot water, power backup and a smart TV are already in place, so there are no connections to arrange or engineers to wait in for.",
-      },
-    ],
-  },
+    "Weekly and monthly stays in JP Nagar 7th Phase, Bangalore, with daily housekeeping, free Wi-Fi and power backup. Send your dates for a long-stay rate.",
+  h1: "Monthly and Long Stay Hotel in JP Nagar",
+  eyebrow: "One week to several months",
+  heroImage: { src: "/images/coffee-lake-view-window-jiana-suites.webp", width: 1280, height: 720, alt: "Two Jiana Suites mugs on a table by a window overlooking Arekere Lake" },
+  answer:
+    "Jiana Suites takes weekly and monthly guests as well as single nights. If you are weighing up monthly rental hotels in Bangalore, a long stay here comes with daily housekeeping, free high-speed Wi-Fi, 24-hour hot water and power backup, opposite Arekere Lake. Rates are given on request, based on your dates and room.",
+  drives: ["bannerghattaRoad", "brigadeMillennium", "apollo", "fortis", "iimb"],
   rooms: {
-    heading: "Rooms for longer stays",
+    heading: "Rooms that wear well over a long stay",
     picks: [
-      {
-        id: "premium-king-lake-view",
-        text: "Weeks pass more easily with a king bed and a full lake view to come home to each evening.",
-      },
-      {
-        id: "deluxe-twin-partial-lake-view",
-        text: "Two single beds for colleagues on the same assignment, or two relatives sharing caring duties over a long treatment.",
-      },
-      {
-        id: "deluxe-queen-lake-view",
-        text: "A queen room with a lake view for one guest or a couple settling into the city.",
-      },
+      { slug: "premium-king-lake-view-room", text: "Over a month, the view earns its price. King bed, desk and the lake every morning." },
+      { slug: "premium-king-partial-lake-view-room", text: "The same bed size with a partial view, for guests who work out of the room." },
+      { slug: "deluxe-twin-partial-lake-view-room", text: "Two single beds for colleagues sharing a posting." },
     ],
   },
-  extra: {
-    heading: "Monthly stay or rented flat?",
-    paragraphs: [
-      "Renting a flat can cost less over a long period, but it usually comes with a lease agreement, a security deposit, furniture to buy or hire, and utility connections to set up. For a stay of a few weeks to a few months, that effort can outweigh the savings.",
-      "Service apartments usually add a kitchen, while a hotel stay gives you daily housekeeping and a 24-hour front desk. Which suits you depends on how much you plan to cook and how much time you want to spend on chores.",
-      "Ask us for a monthly quote and compare it with the full cost of a flat, including deposit, brokerage, furniture and bills, before you decide.",
-    ],
-  },
-  reach: {
-    majestic:
-      "If you are relocating by train or bus with several bags, a cab from Majestic to JP Nagar 7th Phase saves juggling luggage on the metro.",
-    airport:
-      "Moving to Bangalore by air? Book a larger cab at the airport if you have extra luggage, and send us your flight time on WhatsApp.",
-    bannerghatta:
-      "From Bannerghatta Road, follow the map pin into Lakshmi Layout to 8th Cross Road, opposite Arekere Lake. Once you are settled, the road becomes your everyday route to offices, hospitals and shops.",
-  },
-  faqHeading: "Long-stay questions",
-  faqDescription: "Answers for guests planning a stay of several weeks or months in JP Nagar.",
-  faqs: [
+  sections: [
     {
-      question: "Do you offer monthly rates?",
-      answer:
-        "Yes. Monthly rates are available for long stays, and the rate depends on the room type and your dates.",
+      heading: "What is included in a monthly stay",
+      paragraphs: ["Long-stay guests get what every guest gets, with no connections to set up and no bills to split:"],
+      bullets: [
+        "Daily housekeeping, so the room is cleaned and tidied for you.",
+        "High-speed Wi-Fi, a smart TV and a work desk.",
+        "24-hour hot water and power backup.",
+        "A tea and coffee kettle, drinking water, towels and toiletries.",
+        "Room service, a lift and the hotel's own parking.",
+        "A front desk that is open day and night.",
+      ],
     },
     {
-      question: "What services are available during a long stay?",
-      answer:
-        "Long-stay guests have daily housekeeping, laundry help, free high-speed Wi-Fi, 24-hour hot water, power backup and room service.",
+      heading: "Laundry and other things to ask about",
+      paragraphs: [
+        hotel.laundry ?? "Laundry matters far more in week three than on night one, so settle it before you arrive. Ask us what is available and what it costs when you request your rate. Each room has an iron and an ironing board for the days in between.",
+        "Rooms do not have a kitchen. If you like to cook every day, a serviced flat will suit you better. If you mostly eat at work and want something simple at night, room service and delivery apps will do.",
+      ],
     },
     {
-      question: "Is a monthly stay cheaper than renting a flat?",
-      answer:
-        "Not always. A flat can cost less over many months, but it comes with a lease, a deposit and set-up costs. For a stay of a few weeks or months, compare the full costs before deciding.",
+      heading: "How monthly rental hotels compare with a flat",
+      paragraphs: [
+        "A rented flat usually costs less per month once you are settled. Getting settled is the catch. In Bangalore that commonly means a security deposit of several months' rent, a brokerage fee, an 11-month agreement, furniture and a fresh internet connection. None of it makes sense for six weeks.",
+        "Extended stay hotels in Bangalore sit in the middle. You pay more per night than a tenant, but you bring a suitcase and leave when the work is done. A fair test is to add up the full cost of the flat for the weeks you need, including what you would lose by leaving early, and compare it with our quote.",
+      ],
     },
     {
-      question: "Can I stay for a few weeks rather than a full month?",
-      answer:
-        "Message us with your exact dates and we will quote for the length of stay you need.",
-    },
-    {
-      question: "Is a monthly stay suitable during medical treatment?",
-      answer:
-        "Yes. A monthly stay gives families supporting a patient on Bannerghatta Road a steady base, with twin rooms for attendants and a 24-hour desk.",
+      heading: "How to get a rate, and how billing works",
+      paragraphs: [
+        `Message ${hotel.phone} on WhatsApp with your arrival date, how long you expect to stay, the room you prefer and how many people will use it. We reply with a rate for that length of stay. Whether you need a 1 week stay in Bangalore or a three-month posting, give us your honest estimate.`,
+        "Before you confirm, ask for four things in writing: what the rate includes, how often you pay, what happens if you leave early and what happens if you need to extend. We would rather agree on this at the start than argue about it at the end.",
+        hotel.monthlyRate,
+        hotel.weeklyRate,
+      ],
     },
   ],
+  faqHeading: "Long-stay questions",
+  faqs: [
+    { question: "Can I book a weekly stay in Bangalore without committing to a month?", answer: "Yes. Tell us the number of nights you need and we will quote for that. You can extend later if rooms are available." },
+    { question: "How often is the room cleaned on a long stay?", answer: "Every day, the same as for a short stay." },
+    { question: "Do long stay hotels in Bangalore ask for a deposit?", answer: "Terms differ from hotel to hotel. Ask us for ours in writing when you request the rate, so there are no surprises." },
+    { question: "Can two colleagues share a room for a month?", answer: "Yes, in a twin room with two single beds." },
+    { question: "Can I see the room before I commit?", answer: "Look through the gallery first and ask us on WhatsApp about a visit. You can also book a night or two first and decide after that." },
+  ],
   related: [
-    {
-      key: "corporate",
-      text: "On a work assignment? See what company guests get, including GST invoices.",
-    },
-    {
-      key: "hospitals",
-      text: "Supporting a patient at Apollo or Fortis? Read our guide for families on hospital stays.",
-    },
+    { key: "corporate", text: "Is your company paying? Read how corporate stays work." },
+    { key: "hospitals", text: "Here for a course of treatment? See the page for patients and attendants." },
   ],
 };

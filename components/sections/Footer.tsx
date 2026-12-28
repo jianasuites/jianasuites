@@ -1,9 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Facebook, Instagram, MessageCircle, Youtube } from "lucide-react";
-import { business } from "@/lib/business";
-import { nearbyLinks } from "@/lib/landing-links";
-import { whatsappHref } from "@/lib/whatsapp";
+import { WhatsAppLink } from "@/components/ui/ActionLinks";
+import { fullAddress, hotel, telHref } from "@/lib/hotel";
+import { nearbyLinks, pages, type Page } from "@/lib/pages";
 import { WaveDivider } from "@/components/ui/WaveDivider";
+
+const siteLinks: Page[] = [pages.rooms, pages.gallery, pages.jpNagar, pages.faq, pages.contact, pages.offers, pages.corporate, pages.monthly];
+const policyLinks: Page[] = [pages.privacy, pages.cookies, pages.terms];
 
 export function Footer() {
   return (
@@ -21,34 +25,34 @@ export function Footer() {
           {/* Column 1: Newsletter / Offers */}
           <section className="flex flex-col items-center px-6 md:border-r md:border-charcoal/15">
             <h3 className="font-display text-[1.35rem] md:text-[1.65rem] font-normal leading-[1.25] text-sage">
-              Stay in Touch &
+              Stay in Touch &{" "}
               <br />
               Receive Offers
             </h3>
             <p className="mt-4 max-w-[260px] font-body text-[0.95rem] leading-[1.65] text-charcoal/85">
-              Join the Jiana Suites guest list to receive exclusive seasonal rates and updates.
+              Ask us to send you new offers and updates on WhatsApp.
             </p>
-            <a
-              href={whatsappHref("Hi, I'd like to receive stay updates and special offers from Jiana Suites.")}
+            <WhatsAppLink
+              message="Hi, I'd like to receive stay updates and special offers from Jiana Suites."
               className="btn-lakeside min-h-[44px] mt-7 text-[0.75rem] font-bold tracking-[0.14em] uppercase px-6 py-2.5 shadow-sm inline-flex items-center justify-center"
             >
               Sign Up on WhatsApp
-            </a>
+            </WhatsAppLink>
           </section>
 
           {/* Column 2: Contact & Address */}
           <section className="flex flex-col items-center px-6 md:border-r md:border-charcoal/15">
             <p className="font-nav text-[0.7rem] md:text-[0.75rem] font-semibold tracking-[0.2em] uppercase text-sage">
-              {business.name}
+              {hotel.brandName}
             </p>
             <address className="mt-4 not-italic font-body text-[0.95rem] leading-[1.65] text-charcoal/90">
-              {business.address}
+              {fullAddress}
               <br />
-              <a href={`tel:${business.phone.replace(/\s+/g, "")}`} className="mt-2 block hover:text-sage transition">
-                T. {business.phone}
+              <a href={telHref} data-event="call_click" className="mt-2 block hover:text-sage transition">
+                T. {hotel.phone}
               </a>
-              <a href={`mailto:${business.email}`} className="mt-1 block hover:text-sage underline transition">
-                {business.email}
+              <a href={`mailto:${hotel.email}`} className="mt-1 block hover:text-sage underline transition">
+                {hotel.email}
               </a>
             </address>
 
@@ -57,7 +61,7 @@ export function Footer() {
             </p>
             <div className="mt-3.5 flex items-center justify-center gap-3.5">
               <a
-                href="https://www.facebook.com/share/1By2WPAfo5/"
+                href={hotel.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Jiana Suites on Facebook"
@@ -66,7 +70,7 @@ export function Footer() {
                 <Facebook size={19} aria-hidden="true" />
               </a>
               <a
-                href="https://www.instagram.com/jianasuites/"
+                href={hotel.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Jiana Suites on Instagram"
@@ -75,7 +79,7 @@ export function Footer() {
                 <Instagram size={19} aria-hidden="true" />
               </a>
               <a
-                href="https://www.youtube.com/@jianasuites"
+                href={hotel.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Jiana Suites on YouTube"
@@ -89,38 +93,40 @@ export function Footer() {
           {/* Column 3: News / Concierge */}
           <section className="flex flex-col items-center px-6">
             <h3 className="font-display text-[1.35rem] md:text-[1.65rem] font-normal leading-[1.25] text-sage">
-              Direct Concierge
+              Ask Our{" "}
               <br />
-              Assistance
+              Front Desk
             </h3>
             <p className="mt-4 max-w-[260px] font-body text-[0.95rem] leading-[1.65] text-charcoal/85">
-              Ask our team about lake view rooms, long-stay discounts, or recommendations around JP Nagar.
+              Ask our team about lake view rooms, long stays, or places around JP Nagar.
             </p>
-            <a
-              href={whatsappHref("Hi, I'd like to chat with the concierge at Jiana Suites.")}
+            <WhatsAppLink
+              message="Hi, I'd like to ask the front desk at Jiana Suites a question."
               className="btn-lakeside min-h-[44px] mt-7 text-[0.75rem] font-bold tracking-[0.14em] uppercase px-6 py-2.5 shadow-sm inline-flex items-center justify-center gap-2"
             >
               <MessageCircle size={15} aria-hidden="true" />
               Chat on WhatsApp
-            </a>
+            </WhatsAppLink>
           </section>
         </div>
 
-        {/* Nearby landing pages */}
-        <nav aria-label="Nearby" className="mt-14 text-center">
-          <p className="font-nav text-[0.7rem] font-semibold tracking-[0.2em] uppercase text-sage/80">
-            Nearby
-          </p>
-          <ul className="mt-3 flex flex-wrap justify-center gap-x-8 gap-y-1 font-nav text-[0.8rem] font-medium tracking-[0.05em]">
-            {nearbyLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-charcoal/85 hover:text-sage transition min-h-[44px] flex items-center">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {[
+          { heading: "Jiana Suites", links: siteLinks },
+          { heading: "Stay near", links: nearbyLinks },
+        ].map(({ heading, links }) => (
+          <nav key={heading} aria-label={heading} className="mt-12 text-center">
+            <p className="font-nav text-[0.7rem] font-semibold tracking-[0.2em] uppercase text-sage/80">{heading}</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-x-8 gap-y-1 font-nav text-[0.8rem] font-medium tracking-[0.05em]">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} prefetch={false} className="text-charcoal/85 hover:text-sage transition min-h-[44px] flex items-center">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
 
         {/* Wave Divider Accent */}
         <div className="mt-10 pt-6 border-t border-charcoal/15">
@@ -130,48 +136,26 @@ export function Footer() {
         {/* Bottom Bar: Copyright & Navigation */}
         <div className="mt-8 flex flex-col items-center justify-between gap-6 md:flex-row">
           <p className="font-nav text-[0.75rem] tracking-[0.08em] text-charcoal/70">
-            © 2026 {business.name}. All rights reserved.
+            © 2026 {hotel.brandName}. All rights reserved.
           </p>
 
-          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 font-nav text-[0.8rem] font-medium tracking-[0.05em] capitalize">
-            <Link href="/#suites" className="text-charcoal/85 hover:text-sage transition min-h-[44px] flex items-center">
-              Rooms & Suites
-            </Link>
-            <Link href="/#gallery" className="text-charcoal/85 hover:text-sage transition min-h-[44px] flex items-center">
-              Gallery
-            </Link>
-            <Link href="/#amenities" className="text-charcoal/85 hover:text-sage transition min-h-[44px] flex items-center">
-              Amenities
-            </Link>
-            <Link href="/#neighborhood" className="text-charcoal/85 hover:text-sage transition min-h-[44px] flex items-center">
-              Location
-            </Link>
-            <Link href="/#enquire" className="text-charcoal/85 hover:text-sage transition min-h-[44px] flex items-center">
-              Contact
-            </Link>
+          <nav aria-label="Policies" className="flex items-center gap-5 font-nav text-[0.75rem] text-charcoal/70">
+            {policyLinks.map((link) => (
+              <Link key={link.href} href={link.href} prefetch={false} className="hover:text-sage transition min-h-[44px] flex items-center">
+                {link.label}
+              </Link>
+            ))}
           </nav>
-
-          <div className="flex items-center gap-5 font-nav text-[0.75rem] text-charcoal/70">
-            <Link href="/privacy-policy" className="hover:text-sage transition min-h-[44px] flex items-center">
-              Privacy Policy
-            </Link>
-            <Link href="/cookie-policy" className="hover:text-sage transition min-h-[44px] flex items-center">
-              Cookie Policy
-            </Link>
-            <Link href="/terms" className="hover:text-sage transition min-h-[44px] flex items-center">
-              Terms
-            </Link>
-          </div>
         </div>
 
         {/* Bottom Logo Image & Designer Credit */}
         <div className="mt-16 mb-6 flex flex-col items-center justify-center text-center">
-          <img
+          <Image
             src="/jiana-suites-logo.webp"
             alt="Jiana Suites Logo"
             width={1280}
             height={587}
-            loading="lazy"
+            sizes="245px"
             className="h-20 sm:h-24 md:h-28 w-auto object-contain mx-auto transition-transform hover:scale-105"
           />
           <p className="font-nav text-[0.75rem] tracking-[0.08em] text-charcoal/70 mt-5">

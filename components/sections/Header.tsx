@@ -1,27 +1,26 @@
 "use client";
 
 import { ChevronDown, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { business } from "@/lib/business";
-import { stayMenuLinks } from "@/lib/landing-links";
+import { BookNowLink } from "@/components/ui/ActionLinks";
+import { pages, stayMenuLinks } from "@/lib/pages";
 
 const menuItems = [
-  { href: "#hero", label: "Home" },
-  { href: "#suites", label: "Rooms" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#amenities", label: "Amenities" },
-  { href: "#neighborhood", label: "Location" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#enquire", label: "Contact" },
+  pages.home,
+  pages.rooms,
+  { ...pages.jpNagar, label: "Location" },
+  pages.gallery,
+  pages.faq,
+  pages.contact,
+  pages.offers,
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [staysOpen, setStaysOpen] = useState(false);
   const staysRef = useRef<HTMLDivElement>(null);
-  const isHome = usePathname() === "/";
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -42,26 +41,6 @@ export function Header() {
     document.addEventListener("pointerdown", handlePointerDown);
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [staysOpen]);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setOpen(false);
-
-    // Section anchors only exist on the homepage; elsewhere the link goes to "/#section".
-    if (!isHome) return;
-    e.preventDefault();
-
-    if (href === "#hero" || href === "#") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      history.pushState(null, "", "#");
-      return;
-    }
-
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-      history.pushState(null, "", href);
-    }
-  };
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full bg-hotel-cream text-sage border-b border-charcoal/15 shadow-sm overflow-visible">
@@ -132,13 +111,15 @@ export function Header() {
             href="/"
             aria-label="Jiana Suites — Home"
             className="relative z-20 flex items-center justify-center py-1 overflow-visible"
-            onClick={(e) => handleNavClick(e, "#hero")}
+            onClick={() => setOpen(false)}
           >
-            <img
+            <Image
               src="/jiana-suites-logo.webp"
               alt="Jiana Suites Logo"
               width={1280}
               height={587}
+              sizes="160px"
+              loading="eager"
               className="h-10 sm:h-14 md:h-16 lg:h-[4.5rem] w-auto max-w-none object-contain transition-transform hover:scale-105 drop-shadow-md"
             />
           </Link>
@@ -151,14 +132,9 @@ export function Header() {
               Your experience begins here:
             </span>
           </div>
-          <a
-            href={business.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <BookNowLink
             className="btn-lakeside min-h-[44px] text-[0.7rem] sm:text-[0.75rem] font-bold tracking-[0.1em] sm:tracking-[0.14em] uppercase px-3.5 sm:px-6 py-2.5 shadow-sm inline-flex items-center justify-center whitespace-nowrap"
-          >
-            Book Now
-          </a>
+          />
         </div>
       </div>
 
@@ -176,14 +152,14 @@ export function Header() {
           <div className="relative z-50 border-t border-charcoal/10 bg-hotel-cream px-6 py-8 sm:py-10 text-sage shadow-2xl animate-in fade-in slide-in-from-top-4 duration-200">
             <nav className="mx-auto flex max-w-md flex-col gap-2 sm:gap-3 text-center" aria-label="Main navigation">
               {menuItems.map((item) => (
-                <a
+                <Link
                   key={item.label}
-                  href={isHome ? item.href : `/${item.href}`}
-                  onClick={(e) => handleNavClick(e, item.href)}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
                   className="font-display text-2xl sm:text-3xl font-normal min-h-[48px] flex items-center justify-center py-2 text-sage hover:text-charcoal hover:scale-105 transition-all duration-150"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -209,15 +185,10 @@ export function Header() {
               <p className="font-nav text-[0.7rem] font-semibold tracking-[0.2em] uppercase text-charcoal/70">
                 Your experience begins here
               </p>
-              <a
-                href={business.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookNowLink
                 onClick={() => setOpen(false)}
                 className="btn-lakeside min-h-[44px] w-full max-w-xs py-3 inline-flex items-center justify-center gap-2"
-              >
-                Book Now
-              </a>
+              />
             </div>
           </div>
         </>

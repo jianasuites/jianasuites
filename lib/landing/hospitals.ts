@@ -1,134 +1,73 @@
-import type { LandingPageContent } from "./types";
+import { hotel } from "@/lib/hotel";
+import type { LandingContent } from "./types";
 
-// TODO(owner): add the Google Maps distance and drive time to Apollo Hospital and Fortis Hospital
-// (Bannerghatta Road) in lib/distances.ts.
-export const hospitalsPage: LandingPageContent = {
+export const hospitalsPage: LandingContent = {
   key: "hospitals",
-  title: "Hotel near Apollo & Fortis Hospital, Bannerghatta Road",
+  title: "Hotel Near Apollo & Fortis Hospital, Bannerghatta Road",
   description:
-    "A calm base for patients' families and attendants near Apollo and Fortis Hospital on Bannerghatta Road: twin rooms, lift, power backup, 24-hour desk and monthly rates.",
-  ogTitle: "Stay near Apollo and Fortis Hospital, Bannerghatta Road | Jiana Suites",
-  ogDescription:
-    "Twin rooms, a lift, power backup and a 24-hour desk for families supporting a patient at Apollo or Fortis on Bannerghatta Road.",
-  h1: "Stay near Apollo and Fortis Hospital, Bannerghatta Road",
-  eyebrow: "Medical stays · Bannerghatta Road",
-  heroImage: {
-    src: "/images/room-bed-towel-swans-jiana-suites.webp",
-    width: 1280,
-    height: 720,
-    alt: "Freshly made bed with towel swans in a room at Jiana Suites, JP Nagar 7th Phase",
-  },
-  lead: "When someone you love is being treated at Apollo Hospital or Fortis Hospital on Bannerghatta Road, the family needs somewhere nearby to rest that is practical and quiet. Jiana Suites, in JP Nagar 7th Phase opposite Arekere Lake, is set up for that kind of stay.",
-  intro: {
-    heading: "A place to rest between hospital visits",
-    paragraphs: [
-      "Hospital stays rarely go to plan. A routine procedure can turn into a week of observation, and a family that came for two nights may need a room for a month. Relatives often travel in from other towns, with one person at the bedside while others take turns to rest.",
-      "A hotel room gives the people supporting a patient a proper bed, a hot shower at any hour and a door they can close. That matters when you are sleeping in short shifts and spending the day with doctors, test reports and pharmacy queues.",
-      "Jiana Suites is in Lakshmi Layout, away from the traffic of Bannerghatta Road, so it is easier to sleep during the day after a night shift at the hospital. The front desk is staffed around the clock, which helps when you come back late after visiting hours.",
-    ],
-  },
-  why: {
-    heading: "Practical support for patients' families",
-    points: [
-      {
-        title: "Twin rooms for attendants",
-        text: "Two single beds let a parent and an adult child, or two siblings, share a room without sharing a bed. There are two twin room types, one with a lake view and one with a partial lake view.",
-      },
-      {
-        title: "Lift and power backup",
-        text: "The building has a lift, which helps if an older relative or a patient on the mend stays with you, and power backup for when the supply drops.",
-      },
-      {
-        title: "A 24-hour front desk",
-        text: "Someone is at the desk day and night, so arriving at 2 a.m. after a long evening at the hospital is not a problem.",
-      },
-      {
-        title: "Monthly rates for long treatment",
-        text: "If treatment runs into weeks, such as chemotherapy cycles, rehabilitation or a long ICU stay, ask about monthly rates instead of paying night by night.",
-      },
-      {
-        title: "Hot water and tea at odd hours",
-        text: "Hot water around the clock and a tea and coffee kettle help when your days and nights are no longer on a normal schedule.",
-      },
-    ],
-  },
+    "Hotel rooms 8 min by car from Apollo and Fortis, Bannerghatta Road. Lift, 24-hour front desk, power backup and twin rooms for attendants. Book direct.",
+  h1: "Hotel Near Apollo and Fortis Hospital, Bannerghatta Road",
+  eyebrow: "Medical stays",
+  heroImage: { src: "/images/twin-room-desk-and-seating-jiana-suites.webp", width: 1280, height: 960, alt: "Twin room with two single beds, a desk and a seating corner at Jiana Suites" },
+  answer:
+    "Jiana Suites is a hotel near Apollo Hospital, Bannerghatta Road, and Fortis Hospital on the same road. Each is about an 8 minute drive away. It is a drive and not a walk, so plan on a cab or auto. The hotel has a lift, power backup, twin rooms and a 24-hour front desk.",
+  drives: ["apollo", "fortis", "bannerghattaRoad", "jayadeva", "nimhans"],
   rooms: {
-    heading: "Rooms that work for hospital stays",
+    heading: "Rooms for patients and attendants",
     picks: [
-      {
-        id: "premium-twin-lake-view",
-        text: "Two single beds and a lake outlook, so an attendant coming off a night at the hospital can rest while a relative sleeps in the other bed.",
-      },
-      {
-        id: "deluxe-twin-partial-lake-view",
-        text: "A twin room for longer treatment periods, when two family members share the caring and need separate beds for weeks at a time.",
-      },
-      {
-        id: "premium-king-partial-lake-view",
-        text: "A king bed for a couple supporting a parent, or for a patient who has been discharged and wants a few quiet days before travelling home.",
-      },
+      { slug: "deluxe-twin-partial-lake-view-room", text: "Two single beds for relatives taking turns at the bedside, with separate beds for the long haul." },
+      { slug: "premium-twin-lake-view-room", text: "Two single beds and a lake view, for a patient and one attendant before or after treatment." },
+      { slug: "deluxe-queen-room", text: "A simple queen room for one attendant who is at the hospital most of the day." },
     ],
   },
-  extra: {
-    heading: "Tips for a long hospital stay",
-    bullets: [
-      "Keep one folder with the patient's ID, insurance papers, prescriptions and recent reports, and photograph each page on your phone.",
-      "Agree a rota so that no single family member covers every night; having a room nearby makes the handover easier.",
-      "Carry a phone charger, a water bottle and a light shawl for air-conditioned waiting areas.",
-      "Ask the front desk about laundry help so you are not washing clothes at midnight.",
-      "If you expect to stay longer than a couple of weeks, message us on WhatsApp about monthly rates before booking night by night.",
-    ],
-  },
-  reach: {
-    majestic:
-      "If you arrive at Majestic by train or bus with a patient, a cab is kinder than changing between metro lines. When admission is on the same day, ask the driver to go to the hospital first and on to the hotel afterwards.",
-    airport:
-      "From Kempegowda International Airport, book a cab directly to the hospital or to the hotel. A flight that lands at rush hour can mean a slow drive across the city, so tell the hospital if you may be late for an appointment.",
-    bannerghatta:
-      "Apollo Hospital and Fortis Hospital are both on Bannerghatta Road. For daily visits between the hotel in Lakshmi Layout and the hospital, an auto or app cab is the simplest arrangement.",
-  },
-  faqHeading: "Staying near Apollo and Fortis",
-  faqDescription: "Answers for families and attendants supporting a patient on Bannerghatta Road.",
-  faqs: [
+  sections: [
     {
-      question: "Is Jiana Suites near Apollo Hospital and Fortis Hospital?",
-      answer:
-        "Jiana Suites is in JP Nagar 7th Phase near Bannerghatta Road, where both hospitals are located. Use the Google Maps pin to plan the drive from the hotel to the hospital you are visiting.",
+      heading: "Choosing between hotels near Apollo Hospital, Bannerghatta Road",
+      paragraphs: [
+        "There are rooms within walking distance of both hospitals, and for some families that matters more than anything else. If the patient needs someone at the bedside within minutes, look there first.",
+        "We are the other kind of choice. You trade a short cab ride for a residential street opposite a lake, where an attendant coming off a night shift can sleep in the daytime. The lift means nobody has to climb stairs after a procedure, and the hotel has power backup for cuts.",
+        hotel.wheelchairAccess ?? "If the patient uses a wheelchair or walks with difficulty, call before you book and tell us what they need, so we can answer honestly about the entrance and the bathroom.",
+      ],
     },
     {
-      question: "Do you have rooms for two attendants?",
-      answer:
-        "Yes. The Premium Twin Lake View Room and the Deluxe Twin Partial Lake View Room each have two single beds, so two family members can share comfortably.",
+      heading: "Arriving early, late or straight from the ward",
+      paragraphs: [
+        "Admissions and discharges do not follow hotel timings. The front desk is staffed 24 hours, so there is someone to let you in at two in the morning.",
+        hotel.earlyCheckIn ?? "For an early check-in, message us the evening before with your arrival time. It depends on whether a room is free, so wait for our reply before you count on it.",
+        "If admission is on the day you travel, go to the hospital first with a small bag and come to the hotel once the patient is settled.",
+      ],
     },
     {
-      question: "Does the hotel have a lift?",
-      answer:
-        "Yes, there is a lift, which helps guests who are recovering, elderly or carrying heavy bags.",
+      heading: "Meals between visiting hours",
+      paragraphs: [
+        "Room service is available, which helps on days when nobody has the energy to go out. Each room has a kettle with tea and coffee, and drinking water. If the patient is on a special diet, ask the hospital dietician what is allowed and tell us before you order.",
+        hotel.breakfast?.text ?? null,
+      ],
     },
     {
-      question: "Can we get a monthly rate during a long treatment?",
-      answer:
-        "Yes, monthly rates are available. Send your expected dates on WhatsApp to +91 99000 75360 and we will share the options.",
-    },
-    {
-      question: "Can I arrive late at night after a hospital visit?",
-      answer:
-        "Yes. The front desk is open 24 hours, so let us know your expected arrival time when you book.",
-    },
-    {
-      question: "Is it quiet enough to sleep during the day?",
-      answer:
-        "The hotel faces Arekere Lake in a residential layout rather than the main road, which helps attendants who need to sleep after a night shift.",
+      heading: "When the stay gets longer",
+      paragraphs: [
+        "A two-day visit can become two weeks. You can extend if rooms are available, so tell the front desk as soon as the doctor mentions a new date. For anything beyond a week, ask for a long-stay rate before you pay night by night.",
+      ],
+      bullets: [
+        "Keep reports, prescriptions, insurance papers and ID in one folder, and photograph each page.",
+        "Agree on a rota so one person does not cover every night.",
+        "Allow more than 8 minutes at peak hours, when Bannerghatta Road slows down.",
+        "Save the hotel's map pin on every attendant's phone for late cab rides.",
+      ],
     },
   ],
+  faqHeading: "Questions from patients' families",
+  faqs: [
+    { question: "How do we get from the hotel to Apollo or Fortis?", answer: "By app cab or auto. Allow about 8 minutes in normal traffic, and longer in the morning and evening rush. Walking is not practical with a patient." },
+    { question: "How many attendants can share a room?", answer: "A twin room has two single beds, so two attendants can share with a bed each. For a larger family, book two rooms and message us so we know you are together." },
+    { question: "Is there a lift for someone who has just had surgery?", answer: "Yes, the building has a lift. Tell us when you book if the patient should not walk far." },
+    { question: "Can someone open the door if we return from the hospital at night?", answer: "Yes. The front desk is open 24 hours, so you can come and go at any time." },
+    { question: "What if the hospital changes the discharge date?", answer: "Tell the front desk the same day. We extend your stay if rooms are available, and the earlier we know, the better the chance of keeping the same room." },
+    { question: "Can we get hot water at any time?", answer: "Yes. Hot water runs 24 hours, so an attendant can shower at any hour after a shift at the bedside." },
+  ],
   related: [
-    {
-      key: "monthly",
-      text: "Treatment running into weeks? Read about monthly stays and long-stay rooms.",
-    },
-    {
-      key: "bannerghatta",
-      text: "Get to know Bannerghatta Road, from the hospitals to the shops and offices along it.",
-    },
+    { key: "monthly", text: "Treatment running into weeks? See how weekly and monthly stays work." },
+    { key: "arekere", text: "Find food, shops and transport on the Bannerghatta Road side of Arekere." },
   ],
 };

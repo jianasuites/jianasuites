@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 export function ImageBand() {
@@ -54,13 +55,12 @@ export function ImageBand() {
       ref={sectionRef}
       className="relative h-[40vh] sm:h-[45vh] md:h-[50vh] min-h-[260px] sm:min-h-[300px] w-full max-w-full overflow-hidden bg-sage"
     >
-      <img
+      <Image
         src="/images/room-seating-corner-jiana-suites.webp"
         alt="Room seating corner with two teal chairs, a small table and a large window at Jiana Suites"
-        width={1280}
-        height={720}
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover object-center scale-105"
+        fill
+        sizes="105vw"
+        className="object-cover object-center scale-105"
       />
       <div className="absolute inset-0 bg-black/40" />
 

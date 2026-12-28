@@ -10,9 +10,10 @@ const config: Config = {
       colors: {
         offwhite: "var(--color-offwhite)",
         sage: "var(--color-sage)",
-        black: "var(--color-black)",
+        // Written as rgb channels so that shades such as bg-black/45 work.
+        black: "rgb(0 0 0 / <alpha-value>)",
         charcoal: "var(--color-charcoal)",
-        white: "var(--color-white)",
+        white: "rgb(255 255 255 / <alpha-value>)",
         "hotel-cream": "var(--color-offwhite)",
         watermark: "rgb(var(--color-watermark-rgb) / <alpha-value>)",
       },

@@ -1,18 +1,25 @@
 import {
+  AirVent,
+  ArrowUpDown,
   Bath,
+  Car,
+  Cctv,
   Coffee,
+  ConciergeBell,
   Droplets,
+  FlameKindling,
   GlassWater,
-  Monitor,
   PlugZap,
   Scissors,
   ShowerHead,
   Smile,
   Sparkles,
   Tv,
+  Utensils,
   Waves,
   Wifi,
 } from "lucide-react";
+import { hotel } from "@/lib/hotel";
 
 const amenities = [
   { label: "Hair Dryer", icon: Waves },
@@ -32,10 +39,14 @@ const facilities = [
   { label: "High Speed Wi-Fi", icon: Wifi },
   { label: "24-Hour Hot Water", icon: ShowerHead },
   { label: "Power Back-Up", icon: PlugZap },
-  { label: "Parking in Facilities", icon: Monitor },
-  { label: "CCTV", icon: Monitor },
-  { label: "Lift access", icon: Monitor },
-  { label: "Fire safety system", icon: Monitor },
+  { label: "Parking at the Hotel", icon: Car },
+  { label: "CCTV", icon: Cctv },
+  { label: "Lift Access", icon: ArrowUpDown },
+  { label: "Fire Safety System", icon: FlameKindling },
+  { label: "24-Hour Front Desk", icon: ConciergeBell },
+  // These two appear once they are confirmed in lib/hotel.ts.
+  ...(hotel.breakfast?.included ? [{ label: "Breakfast Included", icon: Utensils }] : []),
+  ...(hotel.airConditioning?.allRooms ? [{ label: "Air Conditioning", icon: AirVent }] : []),
 ];
 
 export function AmenitiesFacilities() {
@@ -48,11 +59,11 @@ export function AmenitiesFacilities() {
               Available in all rooms
             </p>
             <h2 className="mt-4 font-display text-[2rem] md:text-[3rem] font-normal leading-[1.15] text-sage">
-              Amenities & Facilities
+              Hotel Amenities and Facilities
             </h2>
           </div>
           <p className="font-body text-[1rem] md:text-[1.125rem] font-normal leading-[1.65] text-charcoal">
-            Every room category at Jiana Suites includes the thoughtful in-room comforts and hotel-wide support guests need for a smooth, relaxing visit.
+            Every room has the in-room items below, and all guests can use the hotel&apos;s facilities.
           </p>
         </div>
 

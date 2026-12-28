@@ -11,10 +11,10 @@
   --color-watermark: #c7c2ba; /* light muted gray shared across all watermark instances */
   --color-watermark-rgb: 199, 194, 186;
 
-  --font-primary-serif: "DM Serif Display", Georgia, serif;
-  --font-secondary-serif: "EB Garamond", Garamond, Georgia, serif;
-  --font-clean-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-watermark: "Playfair Display", "Cinzel Decorative", Georgia, serif;
+  --font-primary-serif: var(--font-dm-serif), Georgia, serif;
+  --font-secondary-serif: var(--font-garamond), Garamond, Georgia, serif;
+  --font-clean-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-watermark: var(--font-playfair), Georgia, serif;
 }
 
 * {

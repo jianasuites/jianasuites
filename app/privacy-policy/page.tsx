@@ -1,22 +1,19 @@
 // REVIEW(owner): Draft policy text for your review. Check that it matches how you
 // actually collect and handle guest data (ideally with a legal adviser) before publishing.
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PolicyContact, PolicyPage } from "@/components/ui/PolicyPage";
-import { siteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { pages } from "@/lib/pages";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How Jiana Suites collects, uses and protects personal data from website visitors, enquiries and hotel guests.",
-  alternates: {
-    canonical: `${siteUrl}/privacy-policy`,
-  },
-};
+export const metadata = pageMetadata({
+  page: pages.privacy,
+  title: "Privacy Policy | Jiana Suites",
+  description: "How Jiana Suites collects, uses and protects personal data from website visitors, enquiries and hotel guests.",
+});
 
 export default function PrivacyPolicyPage() {
   return (
-    <PolicyPage title="Privacy Policy" lastUpdated="25 October 2026">
+    <PolicyPage page={pages.privacy} title="Privacy Policy">
       <p>
         Jiana Suites — Luxury Living (&ldquo;Jiana Suites&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) runs this
         website and the hotel at 435, 8th Cross Road, Lakshmi Layout, JP Nagar 7th Phase, Arekere, Bangalore – 560076.

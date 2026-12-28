@@ -1,22 +1,20 @@
 // REVIEW(owner): Draft terms for your review. The booking, payment, cancellation and ID sections
 // only describe where those rules are shown; add your actual rules at each TODO (ideally with a
 // legal adviser) before publishing.
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PolicyContact, PolicyPage } from "@/components/ui/PolicyPage";
-import { siteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { pages } from "@/lib/pages";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
+export const metadata = pageMetadata({
+  page: pages.terms,
+  title: "Terms & Conditions | Jiana Suites",
   description: "Terms for booking and staying at Jiana Suites, JP Nagar 7th Phase, and for using this website.",
-  alternates: {
-    canonical: `${siteUrl}/terms`,
-  },
-};
+});
 
 export default function TermsPage() {
   return (
-    <PolicyPage title="Terms & Conditions" lastUpdated="25 October 2026">
+    <PolicyPage page={pages.terms} title="Terms & Conditions">
       <p>
         These terms apply when you book a room at Jiana Suites, stay with us, or use www.jianasuites.com. Please
         read them together with our <Link href="/privacy-policy">Privacy Policy</Link> and{" "}

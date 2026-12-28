@@ -1,58 +1,13 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { galleryPhotos } from "@/lib/gallery";
+import { pages } from "@/lib/pages";
 
-const galleryImages = [
-  {
-    title: "Grand Opening Celebration",
-    subtitle: "A joyful welcome to JP Nagar — celebrating the opening of Jiana Suites with our neighbors and first guests.",
-    src: "/images/jiana-suites-grand-opening-jp-nagar.webp",
-    alt: "Grand opening celebration with balloons at the entrance of Jiana Suites",
-    width: 1280,
-    height: 960,
-  },
-  {
-    title: "Panoramic Lakefront Setting",
-    subtitle: "Directly opposite the scenic tranquility of Arekere Lake",
-    src: "/images/arekere-lake-view-jiana-suites.webp",
-    alt: "Breathtaking aerial view across Arekere Lake opposite Jiana Suites",
-    width: 1100,
-    height: 495,
-  },
-  {
-    title: "Grand Entrance & Facade",
-    subtitle: "Welcoming guests to refined luxury living in South Bangalore",
-    src: "/images/jiana-suites-facade.webp",
-    alt: "Exterior illuminated entrance sign and facade of Jiana Suites",
-    width: 1280,
-    height: 720,
-  },
-  {
-    title: "Ready for Your Arrival",
-    subtitle: "Freshly made beds with teal cushions and towel swans to welcome you",
-    src: "/images/room-bed-towel-swans-jiana-suites.webp",
-    alt: "Bed with fresh white linen, teal cushions and towel swans in a room at Jiana Suites",
-    width: 1280,
-    height: 720,
-  },
-  {
-    title: "Morning by the Window",
-    subtitle: "Artisanal coffee with serene water reflections through the room casement",
-    src: "/images/coffee-lake-view-window-jiana-suites.webp",
-    alt: "Jiana Suites coffee setup overlooking the lake",
-    width: 1280,
-    height: 720,
-  },
-  {
-    title: "Executive In-Room Comfort",
-    subtitle: "Dedicated workstation, ample wardrobe, and thoughtful stay comforts",
-    src: "/images/executive-room-work-desk-jiana-suites.webp",
-    alt: "Executive suite work desk, vanity mirror, and seating",
-    width: 1280,
-    height: 720,
-  },
-];
+const galleryImages = galleryPhotos.filter((photo) => photo.slider);
 
 export function GallerySlider() {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -137,13 +92,13 @@ export function GallerySlider() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-sage text-[0.7rem] md:text-[0.75rem] font-semibold tracking-[0.2em] uppercase leading-none">
-              Gallery · The Lakeside Experience
+              Gallery
             </p>
             <h2 className="mt-4 font-display text-[2rem] md:text-[3rem] font-normal leading-[1.15] text-sage">
-              A glimpse of life by the water
+              Photos of Jiana Suites and Arekere Lake
             </h2>
             <p className="mt-4 font-body text-[1rem] md:text-[1.125rem] font-normal leading-[1.65] text-charcoal max-w-xl">
-              From calming dawn vistas across Arekere Lake to warm, welcoming suite interiors, explore the serene moments that define every stay.
+              The building, the rooms and the lake across the road.
             </p>
           </div>
 
@@ -195,12 +150,12 @@ export function GallerySlider() {
               className="snap-start shrink-0 w-[85vw] sm:w-[380px] md:w-[440px] bg-white border border-charcoal/15 rounded-sm overflow-hidden shadow-sm flex flex-col justify-between transition hover:shadow-md"
             >
               <div className="aspect-[16/10] overflow-hidden bg-charcoal/5">
-                <img
+                <Image
                   src={item.src}
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
-                  loading="lazy"
+                  sizes="(min-width: 768px) 490px, (min-width: 640px) 423px, 95vw"
                   className="h-full w-full object-cover transition duration-700 hover:scale-105"
                 />
               </div>
@@ -209,7 +164,7 @@ export function GallerySlider() {
                   {item.title}
                 </h3>
                 <p className="mt-2 font-body text-[0.95rem] leading-[1.55] text-charcoal/90">
-                  {item.subtitle}
+                  {item.caption}
                 </p>
               </div>
             </article>
@@ -234,6 +189,11 @@ export function GallerySlider() {
               />
             </button>
           ))}
+        </div>
+        <div className="mt-4 text-center">
+          <Link href={pages.gallery.href} className="font-nav text-[0.85rem] font-semibold text-sage underline underline-offset-4 inline-flex min-h-[44px] items-center">
+            See all photos
+          </Link>
         </div>
       </div>
     </section>

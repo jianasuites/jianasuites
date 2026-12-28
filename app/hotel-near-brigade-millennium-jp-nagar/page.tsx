@@ -1,8 +1,8 @@
 import { LandingPage, landingMetadata } from "@/components/landing/LandingPage";
-import { brigadeMillenniumPage as page } from "@/lib/landing/brigade-millennium";
+import { brigadePage as content } from "@/lib/landing/brigade";
 
-export const metadata = landingMetadata(page);
+export const metadata = landingMetadata(content);
 
-export default function BrigadeMillenniumPage() {
-  return <LandingPage page={page} />;
+export default function Page() {
+  return <LandingPage content={content} />;
 }

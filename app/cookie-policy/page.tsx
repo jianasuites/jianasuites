@@ -1,21 +1,19 @@
 // REVIEW(owner): Draft policy text for your review. Check that it matches the cookies and
 // tools the website actually uses (ideally with a legal adviser) before publishing.
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PolicyContact, PolicyPage } from "@/components/ui/PolicyPage";
-import { siteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { pages } from "@/lib/pages";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy",
+export const metadata = pageMetadata({
+  page: pages.cookies,
+  title: "Cookie Policy | Jiana Suites",
   description: "How the Jiana Suites website uses cookies and similar technologies, and how you can control them.",
-  alternates: {
-    canonical: `${siteUrl}/cookie-policy`,
-  },
-};
+});
 
 export default function CookiePolicyPage() {
   return (
-    <PolicyPage title="Cookie Policy" lastUpdated="25 October 2026">
+    <PolicyPage page={pages.cookies} title="Cookie Policy">
       <p>
         This policy explains how www.jianasuites.com uses cookies and similar technologies. Please read it together
         with our <Link href="/privacy-policy">Privacy Policy</Link>.
@@ -56,7 +54,8 @@ export default function CookiePolicyPage() {
       <h2>Third-party services</h2>
       <p>Some parts of this website are provided by other companies, which may set their own cookies:</p>
       <ul>
-        <li>the Google Maps embed in the Location section;</li>
+        <li>the Google Maps embed on the pages that show our location;</li>
+        <li>the YouTube room tour, once you press play;</li>
         <li>our booking engine, when you click Book Now;</li>
         <li>WhatsApp, Facebook, Instagram and YouTube, when you follow links to them.</li>
       </ul>
