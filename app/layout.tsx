@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, EB_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Analytics } from "@/components/layout/Analytics";
@@ -7,9 +6,34 @@ import { hotel } from "@/lib/hotel";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const serif = DM_Serif_Display({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-dm-serif" });
-const body = EB_Garamond({ weight: ["400", "600"], subsets: ["latin"], display: "swap", variable: "--font-garamond" });
-const sans = Plus_Jakarta_Sans({ weight: ["400", "500", "600", "700"], subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
+// Font files are stored in app/fonts (latin subset, from the Fontsource packages), so builds never contact Google Fonts.
+const serif = localFont({
+  src: "./fonts/dm-serif-display-latin-400-normal.woff2",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+  variable: "--font-dm-serif",
+});
+const body = localFont({
+  src: [
+    { path: "./fonts/eb-garamond-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/eb-garamond-latin-600-normal.woff2", weight: "600" },
+  ],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
+  variable: "--font-garamond",
+});
+const sans = localFont({
+  src: [
+    { path: "./fonts/plus-jakarta-sans-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/plus-jakarta-sans-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/plus-jakarta-sans-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/plus-jakarta-sans-latin-700-normal.woff2", weight: "700" },
+  ],
+  display: "swap",
+  variable: "--font-jakarta",
+});
 // Playfair Display cut down to the letters of the "JIANA SUITES" watermark, its only use.
 const watermark = localFont({ src: "./fonts/playfair-display-600-wordmark.woff2", weight: "600", display: "swap", preload: false, variable: "--font-playfair" });
 
