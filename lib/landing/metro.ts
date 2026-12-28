@@ -1,125 +1,87 @@
-import type { LandingPageContent } from "./types";
+import { hotel, minutes, say } from "@/lib/hotel";
+import type { LandingContent } from "./types";
 
-// The Pink Line is not open yet (expected around November 2026). Keep saying "upcoming"
-// until the owner confirms it has opened.
-// TODO(owner): add Google Maps distances to Hulimavu and IIMB stations in lib/distances.ts.
-export const metroPage: LandingPageContent = {
+// Only the southern section of the Pink Line is open: Kalena Agrahara to Tavarekere, six stations,
+// since 14 November 2026. Never write as if the whole line runs. Line facts come from news reports of
+// 13 and 14 November 2026; check them with BMRCL (bmrc.co.in) before this draft is published.
+// Drive times to both stations are TODO in lib/hotel.ts and stay hidden until they are filled in.
+export const metroPage: LandingContent = {
   key: "metro",
-  title: "Hotel near Hulimavu & IIMB Metro (Pink Line)",
+  title: "Hotel Near Hulimavu and IIMB Metro | Jiana Suites",
   description:
-    "Jiana Suites in JP Nagar 7th Phase is near Hulimavu and IIMB stations on the upcoming Pink Line along Bannerghatta Road. Car-free travel tips and room options.",
-  ogTitle: "Hotel near Hulimavu and IIMB Metro Stations | Jiana Suites",
-  ogDescription:
-    "Stay near the upcoming Pink Line stations at Hulimavu and IIMB on Bannerghatta Road, with tips for getting around Bangalore without a car.",
-  h1: "Hotel near Hulimavu and IIMB Metro Stations",
+    "Stay on the Bannerghatta Road side of the Pink Line. Which stations are open, how to use Hulimavu and IIMB, and hotel rooms opposite Arekere Lake.",
+  h1: "Hotel Near Hulimavu and IIMB Metro Stations",
   eyebrow: "Namma Metro · Pink Line",
-  heroImage: {
-    src: "/images/deluxe-queen-room-jp-nagar.webp",
-    width: 1280,
-    height: 720,
-    alt: "Deluxe Queen Room at Jiana Suites in JP Nagar 7th Phase",
-  },
-  lead: "Namma Metro's Pink Line will run along Bannerghatta Road, with stations at Hulimavu and IIMB. Jiana Suites, in JP Nagar 7th Phase opposite Arekere Lake, is near both, so once the line opens our guests will have a new way to cross the city without a car.",
-  intro: {
-    heading: "Getting around on the upcoming Pink Line",
-    paragraphs: [
-      "The Pink Line is being built between Kalena Agrahara in the south and Nagawara in the north. Along Bannerghatta Road it runs on an elevated track, and Hulimavu and IIMB are among its stations on this stretch.",
-      "When it opens, the line will link Bannerghatta Road with central Bangalore and with the rest of the metro network. That matters in a part of the city where road traffic is heavy at peak hours.",
-      "One planned interchange is especially useful for South Bangalore. At Jayadeva Hospital station, the Pink Line is due to meet the Yellow Line, which runs to Electronic City, giving guests a metro route from Bannerghatta Road to the offices there.",
-    ],
-  },
-  why: {
-    heading: "Why a metro-friendly base helps",
-    points: [
-      {
-        title: "Fewer cab rides",
-        text: "If you are visiting for work, study or treatment and do not want to hire a car, a hotel near the Pink Line will reduce how often you need a cab once the stations open.",
-      },
-      {
-        title: "Electronic City via Jayadeva",
-        text: "Engineers and consultants with work in Electronic City will be able to change to the Yellow Line at the planned Jayadeva interchange instead of making the whole journey by road.",
-      },
-      {
-        title: "IIM Bangalore and nearby hospitals",
-        text: "The IIMB station is named for the IIM Bangalore campus, and students, faculty visitors and patients' families heading to the hospitals around it gain a simple rail link.",
-      },
-      {
-        title: "A quiet room after the commute",
-        text: "After a day of trains and platforms, you return to a room facing Arekere Lake in Lakshmi Layout, set back from the elevated line and the main road.",
-      },
-    ],
-  },
+  heroImage: { src: "/images/deluxe-queen-room-jp-nagar.webp", width: 1280, height: 720, alt: "Deluxe Queen Room at Jiana Suites, with a queen bed and warm wall lighting" },
+  answer:
+    "Jiana Suites is a hotel near Hulimavu and IIMB metro stations, off Bannerghatta Road in JP Nagar 7th Phase. Both stations are on the first section of the Pink Line, open since 14 November 2026 between Kalena Agrahara and Tavarekere. You need an auto or a cab between the station and the hotel.",
+  drives: ["hulimavuMetro", "iimbMetro", "bannerghattaRoad", "iimb", "apollo", "fortis"],
   rooms: {
-    heading: "Rooms for metro travellers",
+    heading: "Rooms for guests who travel by metro",
     picks: [
-      {
-        id: "deluxe-queen",
-        text: "A straightforward double room for travellers who will be out on the metro all day and only need a restful base at night.",
-      },
-      {
-        id: "premium-twin-lake-view",
-        text: "Two friends or colleagues sharing the commute can split a twin room that looks out over the lake.",
-      },
-      {
-        id: "premium-king-lake-view",
-        text: "When the day's travelling is done, a king bed and a full lake view make for an easy evening in.",
-      },
+      { slug: "deluxe-queen-room", text: "Out by train all day and back after dark? You will not miss the view, so take the simple queen room." },
+      { slug: "premium-twin-lake-view-room", text: "Two colleagues going to the same office can share, each with a bed of their own." },
+      { slug: "deluxe-queen-lake-view-room", text: "One person on a longer visit, who would like to see water after a day of platforms." },
     ],
   },
-  extra: {
-    heading: "Car-free travel tips",
-    bullets: [
-      "Check BMRCL's official announcements for the Pink Line opening date before planning a metro-only trip.",
-      "Buy QR tickets on your phone through Namma Metro's official channels to skip the queue at the ticket counter.",
-      "Autos and app cabs are handy for the short hops between the hotel, the station and offices or hospitals.",
-      "Save the hotel's Google Maps pin so drivers can find 8th Cross Road, Lakshmi Layout without guesswork.",
-    ],
-  },
-  reach: {
-    majestic:
-      "From Majestic, a cab is the simplest way to the hotel for now. Once the Pink Line opens, there will be more metro routes towards Bannerghatta Road.",
-    airport:
-      "From the airport, travel by cab or airport bus with your luggage, then switch to the metro for day-to-day trips once you have settled in at the hotel.",
-    bannerghatta:
-      "The Pink Line will run above Bannerghatta Road. From Hulimavu or IIMB station, an auto or cab brings you into Lakshmi Layout and to the hotel, which faces Arekere Lake.",
-  },
-  faqHeading: "Metro questions",
-  faqDescription: "What guests ask about the Pink Line, interchanges and travelling without a car.",
-  faqs: [
+  sections: [
     {
-      question: "Is the Pink Line open yet?",
-      answer:
-        "Not yet. Hulimavu and IIMB are stations on the upcoming Pink Line. Check BMRCL's official updates for the opening date.",
+      heading: "Which part of the Pink Line is open",
+      paragraphs: [
+        "The open section is 7.5 km long and runs above the ground. It has six stations. From south to north they are:",
+      ],
+      bullets: ["Kalena Agrahara", "Hulimavu", "IIMB", "JP Nagar 4th Phase", "Jayadeva Hospital", "Tavarekere, also called SG Palya or Suddagunte Palya"],
     },
     {
-      question: "Which metro stations are near Jiana Suites?",
-      answer:
-        "Hulimavu and IIMB, both on the upcoming Pink Line along Bannerghatta Road, are the stations near the hotel.",
+      heading: "What is not open yet",
+      paragraphs: [
+        "The rest of the line is still being built. It goes underground after Tavarekere, through Dairy Circle and MG Road, and on to Nagawara in the north. Until that part opens, you cannot ride the Pink Line from here to MG Road, Shivajinagar or Cantonment.",
+        "Older maps and blog posts often show the whole route as one pink line. If your journey ends beyond Tavarekere, plan a change to another line or finish the trip by road.",
+      ],
     },
     {
-      question: "Can I reach Electronic City by metro from here?",
-      answer:
-        "Once the Pink Line opens, you will be able to ride it to Jayadeva Hospital station and change to the Yellow Line towards Electronic City, where the interchange is planned.",
+      heading: "Hulimavu or IIMB: which station to use",
+      paragraphs: [
+        "Both serve the Bannerghatta Road side of the area, one stop apart. Hulimavu is the more southerly one. If you come from the north, IIMB is the first of the two you reach, and staying on to Hulimavu adds one stop.",
+        "The shorter road trip to the hotel can change with one-way streets and evening traffic. Open your map app as the train leaves Jayadeva Hospital, compare both stations and get off at the better one.",
+        say`By road, the hotel is about ${minutes("hulimavuMetro")} minutes from Hulimavu station and about ${minutes("iimbMetro")} minutes from IIMB station.`,
+        hotel.nearestMetro,
+      ],
     },
     {
-      question: "How do I get around before the Pink Line opens?",
-      answer:
-        "App cabs and autos are the practical choice for now, both for trips along Bannerghatta Road and for the journey from Majestic or the airport.",
+      heading: "Changing for Electronic City at Jayadeva Hospital",
+      paragraphs: [
+        "Jayadeva Hospital is where the Pink Line meets the Yellow Line. The Yellow Line goes to Electronic City, so guests with work there can stay by the lake and keep off Hosur Road at rush hour.",
+        "Follow the signs for the Yellow Line and leave a few spare minutes on your first trip. It is a tall station with several levels, and you will want to find the right platform without running.",
+      ],
     },
     {
-      question: "Do I need a car to stay at Jiana Suites?",
-      answer:
-        "No. You can get around by auto and app cab today, and the upcoming Pink Line will add a metro option along Bannerghatta Road.",
+      heading: "From the station to your room",
+      bullets: [
+        "Ask for Lakshmi Layout, opposite Arekere Lake, and then 8th Cross Road. The lake is the landmark drivers know.",
+        "Agree the auto fare first, or book through an app.",
+        "With big suitcases, take a cab for the whole journey. Escalators and a rush-hour coach are hard work with luggage.",
+        "Coming back late? Check the last train on the official Namma Metro app before dinner. Our front desk is open 24 hours, whatever time you arrive.",
+      ],
+    },
+    {
+      heading: "Why stay at a hotel near Hulimavu and IIMB metro",
+      paragraphs: [
+        "The trains run above Bannerghatta Road, the busiest road on this side of the city. The hotel is on a residential street by Arekere Lake instead. You give up walking straight off the platform, and in return you sleep away from the main road.",
+        "It suits visitors who want to manage without a hired car: a parent visiting a student, a consultant with meetings in two parts of the city, or a family with one person in hospital and others coming and going.",
+      ],
     },
   ],
+  faqHeading: "Questions about the metro",
+  faqs: [
+    { question: "Is the Pink Line open?", answer: "One section is. Trains have run between Kalena Agrahara and Tavarekere since 14 November 2026, with stops that include Hulimavu and IIMB. The underground part towards MG Road and Nagawara is not open yet." },
+    { question: "Can I go from Hulimavu to MG Road by metro?", answer: "Not directly on the Pink Line, because its trains stop at Tavarekere for now. Use the official Namma Metro app to find a route with a change, or take a cab for the last part." },
+    { question: "Can I walk from the metro to Jiana Suites?", answer: "Plan on an auto or a cab, especially with bags or after dark. Share our location pin with the driver so you are brought to the right 8th Cross Road." },
+    { question: "How do I get to Electronic City by metro?", answer: "Take the Pink Line north to Jayadeva Hospital and change there to the Yellow Line, which runs to Electronic City." },
+    { question: "How often do the trains run?", answer: "News reports at the opening said about every eight minutes. Times can change on a new line, so check the official Namma Metro app on the day." },
+  ],
   related: [
-    {
-      key: "bannerghatta",
-      text: "Explore the offices, campuses and shops along Bannerghatta Road.",
-    },
-    {
-      key: "hospitals",
-      text: "Visiting a patient at Apollo or Fortis? See how we support families on long hospital stays.",
-    },
+    { key: "iimb", text: "Getting off at IIMB for an exam or a course? Read about staying near IIM Bangalore." },
+    { key: "arekere", text: "See what else is on the Arekere side of Bannerghatta Road." },
   ],
 };
