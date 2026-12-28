@@ -25,9 +25,9 @@ export const pages = {
   monthly: { href: "/monthly-stay-bangalore", label: "Monthly Stays" },
   corporate: { href: "/corporate-stay-south-bangalore", label: "Corporate Stays" },
   guide: { href: "/guide", label: "Local Guide", draft: true },
-  privacy: { href: "/privacy-policy", label: "Privacy Policy", draft: true },
-  cookies: { href: "/cookie-policy", label: "Cookie Policy", draft: true },
-  terms: { href: "/terms", label: "Terms", draft: true },
+  privacy: { href: "/privacy-policy", label: "Privacy Policy" },
+  cookies: { href: "/cookie-policy", label: "Cookie Policy" },
+  terms: { href: "/terms", label: "Terms" },
 } satisfies Record<string, Page>;
 
 export type Page = { href: string; label: string; draft?: boolean };
