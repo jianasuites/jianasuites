@@ -2,8 +2,12 @@
 
 import { useEffect, useState, useRef, type FormEvent } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { X, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { WhatsAppLink } from "@/components/ui/ActionLinks";
 import { formatToDisplay } from "@/lib/dates";
+import { hotel, telHref } from "@/lib/hotel";
+import { trackEvent } from "@/lib/track";
 
 export interface BookingDetails {
   checkIn?: string;
@@ -27,9 +31,9 @@ export function CheckAvailabilityModal({
   const [mobileNumber, setMobileNumber] = useState("");
   const [nameError, setNameError] = useState("");
   const [mobileError, setMobileError] = useState("");
+  const [website, setWebsite] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState(false);
   const [submitErrorMessage, setSubmitErrorMessage] = useState("");
 
   const modalRef = useRef<HTMLDivElement>(null);
@@ -62,11 +66,11 @@ export function CheckAvailabilityModal({
       setNameError("");
       setMobileError("");
       setIsSubmitting(false);
-      setSubmitError(false);
       setSubmitErrorMessage("");
       setSubmitted(false);
       setGuestName("");
       setMobileNumber("");
+      setWebsite("");
     }
   }, [isOpen]);
 
@@ -105,7 +109,6 @@ export function CheckAvailabilityModal({
     if (!validate()) return;
 
     setIsSubmitting(true);
-    setSubmitError(false);
     setSubmitErrorMessage("");
 
     const name = guestName.trim();
@@ -125,32 +128,28 @@ export function CheckAvailabilityModal({
           checkOut: outDisplay || "",
           adults: bookingDetails?.adults || "",
           children: bookingDetails?.children || "",
+          website,
         }),
       });
 
       const data = await res.json().catch(() => null);
 
       if (!res.ok || !data?.success) {
-        setSubmitErrorMessage(
-          data?.details ||
-            "Unable to submit request right now. Please check your connection or contact our front desk."
-        );
-        setSubmitError(true);
+        setSubmitErrorMessage(data?.error || "We could not send your request just now.");
         return;
       }
 
+      trackEvent("enquiry_submit");
       setSubmitted(true);
     } catch {
-      setSubmitErrorMessage(
-        "Network connection error. Please try again or contact our front desk."
-      );
-      setSubmitError(true);
+      setSubmitErrorMessage("We could not send your request. Please check your internet connection.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  return (
+  // Drawn directly in <body>: the blurred booking bar would otherwise trap this full-screen layer inside itself.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={(e) => {
@@ -231,6 +230,8 @@ export function CheckAvailabilityModal({
                   type="text"
                   name="guestName"
                   value={guestName}
+                  maxLength={80}
+                  autoComplete="name"
                   onChange={(e) => {
                     setGuestName(e.target.value);
                     if (nameError) setNameError("");
@@ -328,6 +329,12 @@ export function CheckAvailabilityModal({
                 )}
               </div>
 
+              {/* Hidden from people and screen readers. Bots fill it in, and the server then ignores the request. */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+              </div>
+
               {/* Consent / legal fine print */}
               <div className="space-y-1.5 text-left">
                 <p className="text-[0.7rem] leading-relaxed text-charcoal/60 font-body">
@@ -339,21 +346,24 @@ export function CheckAvailabilityModal({
                   <Link href="/privacy-policy" className="underline hover:text-sage transition-colors">
                     Privacy Policy
                   </Link>
-                  . We'll only use your details to contact you about your stay at Jiana Suites.
+                  . We&apos;ll only use your details to contact you about your stay at Jiana Suites.
                 </p>
                 <p className="text-[0.7rem] leading-relaxed text-charcoal/60 font-body">
                   I agree to provide my name and mobile number to Jiana Suites and allow the reservations team to contact me regarding my enquiry.
                 </p>
               </div>
 
-              {submitError && (
-                <div className="rounded-sm bg-red-50 border border-red-200 p-3 text-red-800 text-xs font-nav flex items-start gap-2">
+              {submitErrorMessage && (
+                <div role="alert" className="rounded-sm bg-red-50 border border-red-200 p-3 text-red-800 text-xs font-nav flex items-start gap-2">
                   <AlertCircle size={16} className="shrink-0 text-red-600 mt-0.5" />
                   <div>
-                    <p className="font-semibold">Unable to submit request</p>
+                    <p className="font-semibold">{submitErrorMessage}</p>
                     <p className="mt-0.5 text-red-700 leading-relaxed">
-                      {submitErrorMessage ||
-                        "Please check your network connection or contact our front desk."}
+                      Call{" "}
+                      <a href={telHref} data-event="call_click" className="inline-block py-1 font-semibold underline">{hotel.phone}</a>
+                      {" "}or{" "}
+                      <WhatsAppLink message="Hi, I'd like to check room availability at Jiana Suites." className="inline-block py-1 font-semibold underline">message us on WhatsApp</WhatsAppLink>
+                      {" "}and we will help you right away.
                     </p>
                   </div>
                 </div>
@@ -415,6 +425,7 @@ export function CheckAvailabilityModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
