@@ -1,0 +1,29 @@
+name: Send changed pages to Bing (IndexNow)
+
+# Vercel reports each deploy to GitHub. This runs once a production deploy is live.
+on: deployment_status
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  indexnow:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send new and changed pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.deployment.sha }}
+        run: |
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=Production&per_page=20" \
+            --jq "[.[] | select(.sha != \"$SHA\")][0].sha // \"none\"")
+          node scripts/indexnow.mjs "$previous"
